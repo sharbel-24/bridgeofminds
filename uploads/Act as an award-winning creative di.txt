@@ -1,0 +1,417 @@
+Act as an award-winning creative director, senior UI/UX designer and expert frontend developer specializing in Awwwards-level websites, immersive WebGL experiences and advanced interactive animations.
+
+Redesign the following website from scratch:
+
+https://www.bridgeofminds.com/
+
+**PROJECT OBJECTIVE**
+
+Create a breathtaking, premium, futuristic, single-page landing website for Bridge of Minds, an integrated marketing, communications and branding agency operating across Lebanon and the MENA region.
+
+Analyze the existing website, its logo, brand identity, colors, content, portfolio, client logos, testimonials and contact information before beginning.
+
+Preserve the company's identity but completely reinvent its digital experience. The result should feel like a world-class creative agency website that could compete for Awwwards Site of the Day.
+
+**1. TECHNOLOGY STACK — STRICT REQUIREMENTS**
+
+Use only:
+
+- HTML5
+- CSS3 / SCSS
+- Vanilla JavaScript ES6+
+- Bootstrap 5 where appropriate
+- Three.js
+- WebGL
+- GSAP
+- GSAP ScrollTrigger
+- GSAP SplitText
+- Lenis smooth scrolling
+- Lottie / Lottie-web
+- AJAX / Fetch API
+- PHP for backend functionality when required
+
+Do not use React, Next.js, Vue, Angular, Laravel, Tailwind CSS, WordPress or any other application framework.
+
+The website must be compatible with traditional PHP and Apache shared hosting.
+
+**2. CREATIVE DIRECTION**
+
+The central creative concept is:
+
+"Connecting Minds. Creating Impact."
+
+Represent the connection between strategy, creativity, communication and human imagination through interactive visual storytelling.
+
+Design characteristics:
+
+- Premium editorial art direction.
+- Oversized, expressive typography.
+- Cinematic full-screen sections.
+- Sophisticated color combinations derived from the original brand identity.
+- Asymmetrical layouts.
+- Generous negative space.
+- Smooth transitions between sections.
+- High-quality portfolio photography.
+- Subtle grain and texture.
+- Interactive visual depth.
+- Custom micro-interactions.
+
+Avoid generic Bootstrap layouts, excessive gradients, repetitive cards, cheap-looking effects and standard agency templates.
+
+Every section should feel intentionally art-directed.
+
+**3. CINEMATIC PRELOADER**
+
+Create a custom animated loading experience.
+
+- Animate the Bridge of Minds logo.
+- Display a loading percentage from 0 to 100 based on actual asset loading.
+- Use animated lines that connect to form an abstract bridge.
+- Transition seamlessly into the hero section using a GSAP reveal.
+- Do not introduce unnecessary artificial loading delays.
+- Skip the full preloader for returning visitors within the same session.
+
+**4. HERO SECTION — THREE.JS AND WEBGL**
+
+Create a full-screen, immersive hero section.
+
+The centerpiece should be a custom Three.js abstract sculpture representing a bridge between creative minds.
+
+The sculpture could consist of flowing ribbons, interconnected particles, organic metallic shapes or elegant curved structures.
+
+Requirements:
+
+- Smooth continuous movement.
+- Interactive mouse-responsive rotation.
+- Subtle camera movement.
+- Premium lighting and materials.
+- Particle connections.
+- Scroll-responsive transformations.
+- Beautiful composition on both desktop and mobile.
+
+Use oversized animated typography:
+
+"Connecting Minds.
+Creating Impact."
+
+Supporting text:
+
+"An integrated creative agency transforming ideas into meaningful brand experiences."
+
+Include a magnetic "Explore Our Work" button and an animated scroll indicator.
+
+Use GSAP SplitText to reveal the headline word by word or line by line.
+
+As the user scrolls, transform the 3D sculpture and smoothly transition into the next section.
+
+**5. ABOUT SECTION — SCROLL-DRIVEN STORYTELLING**
+
+Create an editorial section introducing Bridge of Minds.
+
+Use large typography, animated text reveals and carefully selected imagery.
+
+Implement:
+
+- Scroll-triggered word-by-word text highlighting.
+- Parallax images.
+- Masked image reveals.
+- Animated typography.
+- Subtle animated background elements.
+
+Communicate the agency's integrated approach to marketing, branding and communication.
+
+Do not use generic icon cards.
+
+**6. SERVICES SECTION — INTERACTIVE EXPERIENCE**
+
+Present the agency's services through an interactive, oversized typography layout.
+
+Potential service categories, subject to verification against the original website:
+
+- Brand Strategy
+- Creative Direction
+- Marketing
+- Digital Experiences
+- Social Media
+- Public Relations
+- Communications
+- Content Creation
+
+When hovering over a service:
+
+- Reveal a relevant floating image or video.
+- Animate the service title.
+- Change the supporting visual.
+- Introduce subtle WebGL distortion.
+- Display a short service description.
+
+Use GSAP timelines to coordinate the interactions.
+
+On mobile, convert this experience into accessible expandable sections.
+
+**7. SELECTED WORK — IMMERSIVE PORTFOLIO**
+
+Create the most visually impressive section of the website.
+
+Use actual portfolio imagery from the existing website where available and authorized.
+
+Implement a desktop horizontal scrolling gallery controlled by vertical scrolling using GSAP ScrollTrigger.
+
+Each project should include:
+
+- Large cinematic imagery.
+- Project name.
+- Category.
+- Short description, where verified.
+- Project number.
+- Interactive hover effects.
+
+Advanced interactions:
+
+- WebGL image displacement.
+- Smooth image distortion during transitions.
+- Parallax movement.
+- Custom "View Project" cursor.
+- Masked image reveals.
+- Smooth expansion into a full-screen project overlay.
+
+Load project details dynamically using AJAX or Fetch API without reloading the page.
+
+On mobile, replace horizontal scroll pinning with a natural vertical portfolio layout.
+
+Do not invent project names, clients, campaign results or statistics.
+
+**8. FOUNDER'S STORY**
+
+Create a sophisticated editorial section featuring the founder.
+
+Use the existing founder information and imagery.
+
+Design:
+
+- Large portrait.
+- Elegant typography.
+- Animated quotation.
+- Slow image parallax.
+- Cinematic image reveal.
+- Minimal visual composition.
+
+Make this section feel personal, authentic and human.
+
+**9. CLIENTS SECTION**
+
+Use the existing client logos from the original website.
+
+Create an elegant animated logo wall featuring the agency's actual clients.
+
+Implement:
+
+- Smooth infinite marquee animations.
+- Multiple rows moving in opposite directions.
+- Grayscale logos transitioning to their original colors on hover.
+- Subtle opacity transitions.
+- Pause animation when appropriate for accessibility.
+
+Use verified client assets only.
+
+**10. TESTIMONIALS SECTION**
+
+Create a premium testimonial experience using actual testimonials from the existing website.
+
+Use oversized quotation marks, animated text transitions and an elegant editorial layout.
+
+Implement:
+
+- GSAP-powered transitions.
+- Smooth fade and slide animations.
+- Previous and next navigation.
+- Touch gestures on mobile.
+- Animated progress indicator.
+
+Avoid conventional testimonial cards.
+
+**11. CONTACT SECTION — GRAND FINALE**
+
+Create a memorable full-screen closing section.
+
+Headline:
+
+"Let's Build Something Extraordinary."
+
+Include:
+
+- Full name.
+- Email address.
+- Phone number.
+- Project type.
+- Message.
+- Animated submit button.
+- Verified company contact details.
+- Lebanon and UAE office information.
+- Social media links.
+
+Use AJAX to submit the contact form without reloading the page.
+
+Implement client-side and server-side validation, loading feedback, success messages and error handling.
+
+Include an interactive Three.js particle field or abstract bridge animation in the background.
+
+The contact section should feel like the final scene of a cinematic experience.
+
+**12. NAVIGATION**
+
+Create a minimal floating navigation bar.
+
+Include:
+
+- Bridge of Minds logo.
+- About.
+- Services.
+- Work.
+- Clients.
+- Contact.
+
+Requirements:
+
+- Smooth anchor navigation using Lenis.
+- Navigation appearance changes based on section background.
+- Active section indicator.
+- Full-screen animated mobile menu.
+- GSAP menu opening and closing transitions.
+- Magnetic hover effects.
+
+**13. GLOBAL ANIMATION SYSTEM**
+
+Use the following technologies purposefully throughout the website:
+
+Three.js:
+- Interactive 3D hero sculpture.
+- Particle systems.
+- Scroll-driven camera movement.
+
+WebGL:
+- Image displacement.
+- Portfolio transitions.
+- Subtle shader-based visual effects.
+
+GSAP:
+- Page transitions.
+- Text reveals.
+- Staggered animations.
+- Magnetic buttons.
+- Interactive menus.
+- Scroll-driven storytelling.
+
+GSAP ScrollTrigger:
+- Pinned sections.
+- Horizontal portfolio scrolling.
+- Parallax effects.
+- Scroll-based animation timelines.
+
+Lenis:
+- Smooth scrolling.
+- Synchronization with GSAP ScrollTrigger.
+- Natural scroll behavior.
+
+Lottie:
+- Lightweight animated icons.
+- Scroll indicators.
+- Decorative micro-interactions.
+- Contact form success animation.
+
+AJAX:
+- Contact form submission.
+- Dynamic portfolio overlays.
+- Asynchronous content loading.
+
+Animations must support the storytelling rather than distract from the content.
+
+**14. CUSTOM MICRO-INTERACTIONS**
+
+Implement:
+
+- Custom desktop cursor.
+- Magnetic buttons.
+- Cursor-following portfolio previews.
+- Animated link underlines.
+- Smooth hover transitions.
+- Image tilt effects.
+- Interactive typography.
+- Scroll progress indicator.
+- Section transition effects.
+
+Disable unnecessary cursor effects on touch devices.
+
+**15. RESPONSIVE DESIGN AND PERFORMANCE**
+
+The website must work beautifully on desktop, laptop, tablet and mobile.
+
+Requirements:
+
+- Responsive typography using CSS clamp().
+- Mobile-first responsive layouts.
+- Optimized WebP and AVIF images.
+- Lazy loading.
+- Deferred non-critical JavaScript.
+- Optimized Three.js geometry.
+- Adaptive particle counts.
+- Capped device pixel ratio.
+- Pause WebGL rendering when offscreen.
+- Static fallback when WebGL is unavailable.
+- Reduced-motion accessibility support.
+- Semantic HTML.
+- Keyboard accessibility.
+- SEO-friendly content.
+- Proper Open Graph metadata.
+- No horizontal overflow.
+- No unnecessary animation-related layout shifts.
+
+Target smooth 60 FPS animations on capable devices and a Lighthouse performance score above 90 where realistically achievable.
+
+Performance and usability are more important than adding excessive effects.
+
+**16. PROJECT STRUCTURE**
+
+Generate a clean, maintainable project:
+
+bridge-of-minds/
+- index.php
+- assets/css/style.css
+- assets/css/responsive.css
+- assets/js/main.js
+- assets/js/animations.js
+- assets/js/three-scene.js
+- assets/js/portfolio.js
+- assets/js/contact.js
+- assets/images/
+- assets/fonts/
+- assets/models/
+- assets/lottie/
+- api/contact.php
+- api/project.php
+- includes/
+- README.md
+
+Keep HTML, CSS, JavaScript and PHP properly separated.
+
+Use reusable functions and modular JavaScript.
+
+Do not place all the code inside one enormous HTML file.
+
+**17. FINAL DELIVERABLE**
+
+Do not simply describe the website or provide a wireframe.
+
+Build a complete, functional, visually polished landing page with working animations, responsive layouts and interactions.
+
+First analyze the existing website and establish the visual direction. Then implement the entire experience.
+
+Reuse the existing brand assets when accessible and authorized. If assets cannot be retrieved, use clearly identified temporary placeholders and explain how to replace them.
+
+Provide all source files, dependency instructions, local testing instructions and deployment instructions.
+
+Make the final result feel custom-built by a high-end international creative studio, not generated from a template.
+
+Prioritize originality, typography, visual storytelling, smooth animation, performance and premium art direction.
+
+The final website should make visitors immediately understand that Bridge of Minds is a highly creative, sophisticated and forward-thinking agency.

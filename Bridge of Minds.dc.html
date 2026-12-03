@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Bridge of Minds — Connecting Minds. Creating Impact.</title>
+<meta name="description" content="Bridge of Minds is an integrated marketing, communications and branding agency across Lebanon and the MENA region.">
+<meta property="og:title" content="Bridge of Minds — Connecting Minds. Creating Impact.">
+<meta property="og:description" content="An integrated creative agency transforming ideas into meaningful brand experiences.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.bridgeofminds.com/assets/img/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#0e0d0c;overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+a{color:inherit;text-decoration:none}
+a:hover{color:#e8804a}
+::selection{background:#e8804a;color:#0e0d0c}
+</style>
+</helmet>
+
+<div data-bom="root" style="position:relative;background:#0e0d0c;color:#efebe4;font-family:'Archivo',Helvetica,sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip">
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="bom-displace" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.024" numOctaves="2" seed="4" result="noise"></feTurbulence>
+      <feDisplacementMap data-bom="disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </svg>
+
+  <!-- Preloader -->
+  <div data-bom="preloader" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:200;background:#0e0d0c;display:grid;place-items:center;padding:24px">
+    <div style="display:grid;justify-items:center;gap:40px;width:min(440px,84vw)">
+      <img data-bom="pl-logo" data-critical="" src="https://www.bridgeofminds.com/assets/img/logo-white.png" alt="Bridge of Minds" style="height:44px;width:auto;opacity:0">
+      <svg viewBox="0 0 400 120" style="width:100%;overflow:visible" fill="none" stroke="#efebe4" stroke-width="1.2" stroke-linecap="round">
+        <path data-pl="main" d="M20 100 Q200 -40 380 100"></path>
+        <path data-pl="main" d="M20 100 L380 100"></path>
+        <line data-pl="hanger" x1="60" y1="72.4" x2="60" y2="100"></line>
+        <line data-pl="hanger" x1="100" y1="51.6" x2="100" y2="100"></line>
+        <line data-pl="hanger" x1="140" y1="37.8" x2="140" y2="100"></line>
+        <line data-pl="hanger" x1="180" y1="30.9" x2="180" y2="100"></line>
+        <line data-pl="hanger" x1="220" y1="30.9" x2="220" y2="100"></line>
+        <line data-pl="hanger" x1="260" y1="37.8" x2="260" y2="100"></line>
+        <line data-pl="hanger" x1="300" y1="51.6" x2="300" y2="100"></line>
+        <line data-pl="hanger" x1="340" y1="72.4" x2="340" y2="100"></line>
+        <circle data-pl="node" cx="20" cy="100" r="4" fill="#e8804a" stroke="none" style="opacity:0"></circle>
+        <circle data-pl="node" cx="380" cy="100" r="4" fill="#e8804a" stroke="none" style="opacity:0"></circle>
+      </svg>
+      <div style="display:flex;justify-content:space-between;width:100%;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a8a39a">
+        <span>Connecting minds</span>
+        <span><span data-bom="pl-num">0</span>%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grain, cursor, progress -->
+  <div data-bom="grain" aria-hidden="true" style="position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.07;mix-blend-mode:overlay"></div>
+  <div data-bom="progress" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:#e8804a;transform-origin:0 50%;transform:scaleX(0)"></div>
+  <div data-bom="cursor-ring" aria-hidden="true" style="position:fixed;top:0;left:0;z-index:190;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1px solid rgba(239,235,228,.6);pointer-events:none;display:none;place-items:center;mix-blend-mode:difference">
+    <span data-bom="cursor-label" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#0e0d0c;opacity:0">View</span>
+  </div>
+  <div data-bom="cursor-dot" aria-hidden="true" style="position:fixed;top:0;left:0;z-index:191;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#e8804a;pointer-events:none;display:none"></div>
+
+  <!-- Nav -->
+  <header data-bom="nav" style="position:fixed;top:clamp(14px,2.4vw,24px);left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;mix-blend-mode:difference;color:#efebe4">
+    <a href="#top" data-scrollto="#top" aria-label="Bridge of Minds — back to top" data-magnetic="" style="display:flex;align-items:center">
+      <img src="https://www.bridgeofminds.com/assets/img/logo-white.png" alt="Bridge of Minds" style="height:clamp(24px,2.4vw,32px);width:auto;display:block">
+    </a>
+    <nav data-only="desktop" aria-label="Primary" style="position:relative;display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);font-size:14px;letter-spacing:.02em">
+      <a href="#about" data-scrollto="#about" data-nav="about" data-magnetic="" style="padding:8px 0;opacity:.75;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1),opacity .3s" style-hover="background-size:100% 1px;opacity:1;color:#efebe4">About</a>
+      <a href="#services" data-scrollto="#services" data-nav="services" data-magnetic="" style="padding:8px 0;opacity:.75;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1),opacity .3s" style-hover="background-size:100% 1px;opacity:1;color:#efebe4">Services</a>
+      <a href="#work" data-scrollto="#work" data-nav="work" data-magnetic="" style="padding:8px 0;opacity:.75;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1),opacity .3s" style-hover="background-size:100% 1px;opacity:1;color:#efebe4">Work</a>
+      <a href="#clients" data-scrollto="#clients" data-nav="clients" data-magnetic="" style="padding:8px 0;opacity:.75;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1),opacity .3s" style-hover="background-size:100% 1px;opacity:1;color:#efebe4">Clients</a>
+      <a href="#contact" data-scrollto="#contact" data-nav="contact" data-magnetic="" style="padding:10px 18px;border:1px solid #efebe4;border-radius:999px;transition:background .3s,color .3s" style-hover="background:#efebe4;color:#0e0d0c">Contact</a>
+      <span data-bom="nav-dot" aria-hidden="true" style="position:absolute;left:0;bottom:-6px;width:5px;height:5px;border-radius:50%;background:#efebe4;opacity:0"></span>
+    </nav>
+    <button data-only="mobile" data-bom="menu-btn" aria-expanded="false" aria-controls="bom-menu" style="display:none;align-items:center;gap:10px;background:none;border:0;color:#efebe4;font:inherit;font-size:14px;letter-spacing:.04em;padding:10px 0;cursor:pointer">
+      <span data-bom="menu-label">Menu</span>
+      <span style="display:grid;gap:5px"><span style="display:block;width:22px;height:1px;background:#efebe4"></span><span style="display:block;width:22px;height:1px;background:#efebe4"></span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="bom-menu" data-bom="menu" style="position:fixed;inset:0;z-index:90;background:#efebe4;color:#0e0d0c;visibility:hidden;clip-path:inset(0 0 100% 0);display:grid;grid-template-rows:1fr auto;padding:110px clamp(20px,5vw,40px) 32px">
+    <nav aria-label="Mobile" style="display:grid;align-content:center;gap:4px">
+      <a href="#about" data-scrollto="#about" data-menu-link="" style="display:block;overflow:hidden;font-size:clamp(44px,13vw,96px);font-weight:300;font-stretch:110%;letter-spacing:-.04em;line-height:1.05"><span style="display:block">About</span></a>
+      <a href="#services" data-scrollto="#services" data-menu-link="" style="display:block;overflow:hidden;font-size:clamp(44px,13vw,96px);font-weight:300;font-stretch:110%;letter-spacing:-.04em;line-height:1.05"><span style="display:block">Services</span></a>
+      <a href="#work" data-scrollto="#work" data-menu-link="" style="display:block;overflow:hidden;font-size:clamp(44px,13vw,96px);font-weight:300;font-stretch:110%;letter-spacing:-.04em;line-height:1.05"><span style="display:block">Work</span></a>
+      <a href="#clients" data-scrollto="#clients" data-menu-link="" style="display:block;overflow:hidden;font-size:clamp(44px,13vw,96px);font-weight:300;font-stretch:110%;letter-spacing:-.04em;line-height:1.05"><span style="display:block">Clients</span></a>
+      <a href="#contact" data-scrollto="#contact" data-menu-link="" style="display:block;overflow:hidden;font-size:clamp(44px,13vw,96px);font-weight:300;font-stretch:110%;letter-spacing:-.04em;line-height:1.05"><span style="display:block;font-family:'Instrument Serif',serif;font-style:italic;color:#b8541f">Contact</span></a>
+    </nav>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">
+      <a href="mailto:info@bridgeofminds.com">info@bridgeofminds.com</a>
+      <span>Beirut · Dubai</span>
+    </div>
+  </div>
+
+  <main>
+  <!-- HERO -->
+  <section id="top" data-screen-label="01 Hero" data-section="top" style="position:relative;height:100svh;min-height:620px;overflow:hidden;background:#0e0d0c">
+    <div data-bom="hero-canvas" aria-hidden="true" style="position:absolute;inset:0"></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 120%,rgba(14,13,12,0) 30%,rgba(14,13,12,.85) 100%)"></div>
+    <div data-bom="hero-content" style="position:relative;z-index:2;height:100%;box-sizing:border-box;display:grid;grid-template-rows:1fr auto;gap:clamp(28px,5vh,56px);padding:clamp(96px,14vh,150px) clamp(20px,4vw,56px) clamp(24px,4vh,44px);pointer-events:none">
+      <div style="align-self:end;display:grid;gap:clamp(18px,3vh,32px)">
+        <p data-bom="hero-eyebrow" style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a;display:flex;gap:14px;align-items:center"><span style="display:block;width:28px;height:1px;background:#e8804a"></span>Integrated Marketing &amp; Communication — Lebanon &amp; MENA</p>
+        <h1 data-bom="hero-title" style="margin:0;font-size:clamp(50px,11.2vw,208px);line-height:.9;font-weight:300;font-stretch:112%;letter-spacing:-.045em">
+          <span style="display:block">Connecting <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:-.02em;color:#e8804a">Minds.</em></span>
+          <span style="display:block;padding-left:clamp(0px,11vw,230px)">Creating <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:-.02em">Impact.</em></span>
+        </h1>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px">
+        <p data-bom="hero-sub" style="margin:0;max-width:380px;font-size:clamp(16px,1.3vw,19px);line-height:1.45;color:#c9c4bb;text-wrap:pretty">An integrated creative agency transforming ideas into meaningful brand experiences.</p>
+        <a href="#work" data-scrollto="#work" data-magnetic="" data-bom="hero-cta" style="pointer-events:auto;display:inline-flex;align-items:center;gap:14px;padding:20px 30px;border-radius:999px;background:#efebe4;color:#0e0d0c;font-size:15px;font-weight:500;letter-spacing:.01em;transition:background .3s" style-hover="background:#e8804a;color:#0e0d0c">
+          <span>Explore Our Work</span>
+          <span aria-hidden="true" style="display:block;width:8px;height:8px;border-radius:50%;background:#0e0d0c"></span>
+        </a>
+        <div data-bom="scroll-ind" aria-hidden="true" style="display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">
+          <span>Scroll</span>
+          <span style="position:relative;display:block;width:1px;height:56px;background:rgba(239,235,228,.2);overflow:hidden"><span data-bom="scroll-dot" style="position:absolute;left:0;top:0;width:1px;height:18px;background:#e8804a"></span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" data-screen-label="02 About" data-section="about" style="position:relative;z-index:3;margin-top:-40px;background:#efebe4;color:#0e0d0c;border-radius:clamp(20px,3vw,40px) clamp(20px,3vw,40px) 0 0;padding:clamp(90px,14vh,180px) clamp(20px,4vw,56px) clamp(80px,12vh,160px);overflow:hidden">
+    <svg aria-hidden="true" viewBox="0 0 1000 500" data-bom="about-arc" style="position:absolute;right:-12%;top:6%;width:min(1100px,110vw);opacity:.12;pointer-events:none" fill="none" stroke="#0e0d0c" stroke-width="1">
+      <path d="M0 500 Q500 -200 1000 500"></path>
+      <path d="M80 500 Q500 -110 920 500"></path>
+      <path d="M160 500 Q500 -20 840 500"></path>
+    </svg>
+    <div style="position:relative;display:flex;justify-content:space-between;gap:20px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d5850;margin-bottom:clamp(40px,8vh,90px)">
+      <span>(01) About</span><span>Beirut — Dubai</span>
+    </div>
+    <p data-bom="about-text" style="position:relative;margin:0;max-width:1260px;font-size:clamp(26px,3.7vw,60px);line-height:1.1;font-weight:400;letter-spacing:-.025em;text-wrap:pretty">Integrated Marketing &amp; Communication agency, harmonious with all the major industries in the <em style="font-family:'Instrument Serif',serif;font-style:italic;letter-spacing:-.01em;color:#b8541f">Lebanese &amp; MENA</em> markets. <strong style="font-weight:600;font-stretch:115%">Bridge of Minds</strong> is shaped by determined team from various backgrounds supporting each other to make impossible things happen; with a <em style="font-family:'Instrument Serif',serif;font-style:italic;letter-spacing:-.01em;color:#b8541f">unique holistic and inclusive approach</em> to high-end marketing, communications, and branding strategies.</p>
+
+    <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(70px,12vh,150px);align-items:start">
+      <figure data-reveal="" style="margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#d9d3c9">
+        <img data-parallax="0.12" data-critical="" src="https://www.bridgeofminds.com/assets/img/homepage.gif" alt="Bridge of Minds motion identity" style="position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;display:block">
+      </figure>
+      <div style="display:grid;gap:28px;align-self:center;padding:clamp(0px,4vw,40px) 0">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d5850">One integrated approach</div>
+        <ol style="list-style:none;margin:0;padding:0;display:grid">
+          <li data-discipline="" style="display:flex;align-items:baseline;gap:18px;padding:18px 0;border-top:1px solid rgba(14,13,12,.18)"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5d5850">A</span><span style="font-size:clamp(28px,3vw,44px);font-weight:300;font-stretch:112%;letter-spacing:-.03em">Marketing</span></li>
+          <li data-discipline="" style="display:flex;align-items:baseline;gap:18px;padding:18px 0;border-top:1px solid rgba(14,13,12,.18)"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5d5850">B</span><span style="font-size:clamp(28px,3vw,44px);font-weight:300;font-stretch:112%;letter-spacing:-.03em">Communications</span></li>
+          <li data-discipline="" style="display:flex;align-items:baseline;gap:18px;padding:18px 0;border-top:1px solid rgba(14,13,12,.18);border-bottom:1px solid rgba(14,13,12,.18)"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5d5850">C</span><span style="font-size:clamp(28px,3vw,44px);font-weight:300;font-stretch:112%;letter-spacing:-.03em">Branding</span></li>
+        </ol>
+      </div>
+      <figure data-reveal="" style="margin:clamp(0px,10vw,160px) 0 0;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#d9d3c9">
+        <img data-parallax="0.18" src="https://www.bridgeofminds.com/storage/1021/categoryHover-5.jpg" alt="Selected Bridge of Minds work" loading="lazy" style="position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;display:block">
+      </figure>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" data-screen-label="03 Services" data-section="services" style="position:relative;background:#0e0d0c;padding:clamp(90px,14vh,170px) clamp(20px,4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,8vh,80px)">
+      <h2 data-split-lines="" style="margin:0;font-size:clamp(44px,7vw,120px);line-height:.92;font-weight:300;font-stretch:112%;letter-spacing:-.045em">What we <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-stretch:100%;color:#e8804a">do</em></h2>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">(02) Services</span>
+    </div>
+    <div data-bom="svc-list" role="list" style="border-bottom:1px solid rgba(239,235,228,.16)">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+        <div role="listitem" data-service="" data-img="{{ s.img }}" style="border-top:1px solid rgba(239,235,228,.16)">
+          <button type="button" data-svc-btn="" aria-expanded="false" style="all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(18px,2.6vh,30px) 0;cursor:pointer">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#a8a39a">{{ s.num }}</span>
+            <span data-svc-title="" style="display:block;font-size:clamp(34px,6.4vw,112px);line-height:1;font-weight:300;font-stretch:112%;letter-spacing:-.045em">{{ s.title }}</span>
+            <span data-svc-arrow="" aria-hidden="true" style="display:grid;place-items:center;width:clamp(36px,4vw,56px);height:clamp(36px,4vw,56px);border-radius:50%;border:1px solid rgba(239,235,228,.3);font-size:18px">+</span>
+          </button>
+          <div data-svc-desc="" style="height:0;overflow:hidden;opacity:0">
+            <p style="margin:0;padding:0 0 clamp(22px,3vh,34px) clamp(44px,calc(3vw + 28px),76px);max-width:560px;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:#c9c4bb">{{ s.desc }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div data-bom="svc-preview" aria-hidden="true" style="position:fixed;top:0;left:0;z-index:40;width:clamp(240px,22vw,360px);aspect-ratio:4/5;margin:-50% 0 0 -50%;border-radius:6px;overflow:hidden;pointer-events:none;opacity:0;transform:scale(.6);background:#1a1917">
+      <img data-bom="svc-img" src="https://www.bridgeofminds.com/storage/1011/categoryHover-1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" data-screen-label="04 Work" data-section="work" style="position:relative;background:#0e0d0c;overflow:hidden">
+    <div data-bom="work-track" style="display:flex;align-items:center;gap:clamp(28px,4vw,72px);height:100svh;min-height:620px;padding:0 clamp(20px,4vw,56px);box-sizing:border-box;width:max-content">
+      <div data-work-intro="" style="flex:0 0 auto;width:clamp(300px,34vw,560px);display:grid;gap:28px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">(03) Selected Work</span>
+        <h2 data-split-lines="" style="margin:0;font-size:clamp(56px,8.4vw,150px);line-height:.88;font-weight:300;font-stretch:112%;letter-spacing:-.05em">Selected <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-stretch:100%;color:#e8804a">work</em></h2>
+        <p style="margin:0;max-width:340px;color:#a8a39a;font-size:16px;line-height:1.5">Scroll to move through the portfolio. Select a project to open it.</p>
+      </div>
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="6">
+        <article data-card="" data-cursor="view" tabindex="0" role="button" aria-label="Open {{ p.title }}" onClick="{{ p.open }}" onKeyDown="{{ p.key }}" style="flex:0 0 auto;width:clamp(300px,36vw,600px);align-self:{{ p.align }};cursor:pointer;outline:none;display:grid;gap:18px">
+          <figure data-card-fig="" style="margin:0;position:relative;height:min(60vh,680px);overflow:hidden;border-radius:6px;background:#1a1917;transform-style:preserve-3d">
+            <img data-card-img="" src="{{ p.cover }}" alt="{{ p.title }}" loading="lazy" style="position:absolute;left:-8%;top:0;width:116%;height:100%;object-fit:cover;display:block">
+            <img data-card-hover="" src="{{ p.hover }}" alt="" loading="lazy" style="position:absolute;left:-8%;top:0;width:116%;height:100%;object-fit:cover;display:block;opacity:0">
+            <span style="position:absolute;top:16px;left:18px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#efebe4;mix-blend-mode:difference">{{ p.number }}</span>
+          </figure>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+            <h3 style="margin:0;font-size:clamp(24px,2.4vw,36px);font-weight:400;font-stretch:110%;letter-spacing:-.03em">{{ p.title }}</h3>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a8a39a;text-align:right">{{ p.category }}</span>
+          </div>
+        </article>
+      </sc-for>
+      <div data-work-end="" style="flex:0 0 auto;width:clamp(280px,30vw,480px);display:grid;gap:24px;padding-right:clamp(20px,4vw,56px)">
+        <p style="margin:0;font-size:clamp(34px,4vw,64px);line-height:1;font-weight:300;font-stretch:112%;letter-spacing:-.04em">Have a project <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-stretch:100%;color:#e8804a">in mind?</em></p>
+        <a href="#contact" data-scrollto="#contact" data-magnetic="" style="justify-self:start;display:inline-flex;align-items:center;gap:12px;padding:18px 26px;border-radius:999px;border:1px solid #efebe4;font-size:15px;transition:background .3s,color .3s" style-hover="background:#efebe4;color:#0e0d0c">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section data-screen-label="05 Founder" data-section="founder" style="position:relative;background:#efebe4;color:#0e0d0c;padding:clamp(90px,14vh,180px) clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,7vw,120px);align-items:center">
+    <figure data-reveal="" style="margin:0;position:relative;aspect-ratio:4/5;max-height:86vh;overflow:hidden;border-radius:6px;background:repeating-linear-gradient(135deg,#e2ddd4 0 12px,#d9d3c9 12px 24px)">
+      <div data-parallax="0.1" style="position:absolute;left:0;top:-10%;width:100%;height:120%;display:grid;place-items:center">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5d5850;background:#efebe4;padding:8px 12px;border-radius:4px">Founder portrait — Marina Araigy</span>
+      </div>
+    </figure>
+    <div style="display:grid;gap:clamp(28px,5vh,48px)">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d5850">(04) The Founders Story</span>
+      <blockquote style="margin:0;position:relative">
+        <span data-bom="founder-mark" aria-hidden="true" style="display:block;font-family:'Instrument Serif',serif;font-size:clamp(120px,14vw,240px);line-height:.6;height:.42em;color:#b8541f">“</span>
+        <p data-bom="founder-quote" style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(40px,5.4vw,92px);line-height:1;letter-spacing:-.02em;text-wrap:balance">How we get there, is in Bridge of Minds distinctive approach.</p>
+      </blockquote>
+      <div style="display:flex;align-items:center;gap:18px">
+        <span style="display:block;width:48px;height:1px;background:#0e0d0c"></span>
+        <div style="display:grid;gap:4px"><strong style="font-weight:500;font-size:18px">Marina Araigy</strong><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5d5850">Founder</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="clients" data-screen-label="06 Clients" data-section="clients" style="position:relative;background:#efebe4;color:#0e0d0c;padding:clamp(40px,8vh,100px) 0 clamp(90px,14vh,170px);border-top:1px solid rgba(14,13,12,.12)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 clamp(20px,4vw,56px);margin-bottom:clamp(40px,8vh,80px)">
+      <h2 data-split-lines="" style="margin:0;font-size:clamp(44px,7vw,120px);line-height:.92;font-weight:300;font-stretch:112%;letter-spacing:-.045em">Clients</h2>
+      <div style="display:flex;align-items:center;gap:20px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d5850">(05) Brands we work with</span>
+        <button type="button" onClick="{{ togglePause }}" aria-pressed="{{ paused }}" data-magnetic="" style="font:inherit;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid #0e0d0c;background:transparent;color:#0e0d0c;cursor:pointer">{{ pauseLabel }}</button>
+      </div>
+    </div>
+    <div data-bom="marquees" style="display:grid;gap:clamp(10px,1.4vw,16px);overflow:hidden">
+      <div data-marquee="left" style="display:flex;width:max-content;gap:clamp(10px,1.4vw,16px)">
+        <sc-for list="{{ rowA }}" as="c" hint-placeholder-count="12">
+          <div title="{{ c.name }}" style="flex:0 0 auto;width:clamp(140px,14vw,200px);height:clamp(90px,8vw,120px);display:grid;place-items:center;border-radius:6px;background:#e6e1d8">
+            <img src="{{ c.src }}" alt="{{ c.alt }}" loading="lazy" style="max-width:66%;max-height:52%;object-fit:contain;filter:grayscale(1);opacity:.55;transition:filter .5s,opacity .5s,transform .5s" style-hover="filter:grayscale(0);opacity:1;transform:scale(1.06)">
+          </div>
+        </sc-for>
+      </div>
+      <div data-marquee="right" style="display:flex;width:max-content;gap:clamp(10px,1.4vw,16px)">
+        <sc-for list="{{ rowB }}" as="c" hint-placeholder-count="12">
+          <div title="{{ c.name }}" style="flex:0 0 auto;width:clamp(140px,14vw,200px);height:clamp(90px,8vw,120px);display:grid;place-items:center;border-radius:6px;background:#e6e1d8">
+            <img src="{{ c.src }}" alt="{{ c.alt }}" loading="lazy" style="max-width:66%;max-height:52%;object-fit:contain;filter:grayscale(1);opacity:.55;transition:filter .5s,opacity .5s,transform .5s" style-hover="filter:grayscale(0);opacity:1;transform:scale(1.06)">
+          </div>
+        </sc-for>
+      </div>
+      <div data-marquee="left" style="display:flex;width:max-content;gap:clamp(10px,1.4vw,16px)">
+        <sc-for list="{{ rowC }}" as="c" hint-placeholder-count="12">
+          <div title="{{ c.name }}" style="flex:0 0 auto;width:clamp(140px,14vw,200px);height:clamp(90px,8vw,120px);display:grid;place-items:center;border-radius:6px;background:#e6e1d8">
+            <img src="{{ c.src }}" alt="{{ c.alt }}" loading="lazy" style="max-width:66%;max-height:52%;object-fit:contain;filter:grayscale(1);opacity:.55;transition:filter .5s,opacity .5s,transform .5s" style-hover="filter:grayscale(0);opacity:1;transform:scale(1.06)">
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section data-screen-label="07 Testimonials" data-section="testimonials" data-bom="testi" aria-roledescription="carousel" aria-label="Testimonials" style="position:relative;background:#0e0d0c;padding:clamp(90px,14vh,180px) clamp(20px,4vw,56px);display:grid;gap:clamp(40px,6vh,64px);overflow:hidden">
+    <div style="display:flex;justify-content:space-between;gap:20px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">
+      <span>(06) Testimonials</span><span><span style="color:#efebe4">{{ tNum }}</span> / {{ tTotal }}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),auto));gap:clamp(20px,4vw,64px);align-items:start">
+      <span data-bom="testi-mark" aria-hidden="true" style="display:block;font-family:'Instrument Serif',serif;font-size:clamp(160px,20vw,340px);line-height:.7;height:.5em;color:#e8804a">“</span>
+      <div data-bom="testi-body" aria-live="polite" style="display:grid;gap:clamp(28px,5vh,48px);max-width:1100px;min-height:clamp(260px,34vh,380px);align-content:start">
+        <p data-bom="testi-text" style="margin:0;font-size:clamp(28px,3.6vw,60px);line-height:1.1;font-weight:300;font-stretch:106%;letter-spacing:-.03em;text-wrap:pretty">{{ t.quote }}</p>
+        <div data-bom="testi-author" style="display:flex;align-items:center;gap:18px">
+          <span style="display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#efebe4;overflow:hidden;flex:0 0 auto"><img src="{{ t.logo }}" alt="{{ t.company }}" style="max-width:70%;max-height:46%;object-fit:contain"></span>
+          <div style="display:grid;gap:4px"><strong style="font-weight:500;font-size:18px">{{ t.name }}</strong><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a8a39a">{{ t.role }}</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:clamp(16px,3vw,32px)">
+      <button type="button" onClick="{{ prevT }}" aria-label="Previous testimonial" data-magnetic="" style="flex:0 0 auto;width:60px;height:60px;border-radius:50%;border:1px solid rgba(239,235,228,.35);background:transparent;color:#efebe4;font-size:20px;cursor:pointer;transition:background .3s,color .3s" style-hover="background:#efebe4;color:#0e0d0c">←</button>
+      <button type="button" onClick="{{ nextT }}" aria-label="Next testimonial" data-magnetic="" style="flex:0 0 auto;width:60px;height:60px;border-radius:50%;border:1px solid rgba(239,235,228,.35);background:transparent;color:#efebe4;font-size:20px;cursor:pointer;transition:background .3s,color .3s" style-hover="background:#efebe4;color:#0e0d0c">→</button>
+      <div aria-hidden="true" style="flex:1;height:1px;background:rgba(239,235,228,.18);position:relative;overflow:hidden">
+        <span data-bom="testi-progress" style="position:absolute;inset:0;background:#e8804a;transform-origin:0 50%;transform:scaleX(0)"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" data-screen-label="08 Contact" data-section="contact" style="position:relative;background:#0e0d0c;min-height:100svh;overflow:hidden;border-top:1px solid rgba(239,235,228,.1)">
+    <div data-bom="contact-canvas" aria-hidden="true" style="position:absolute;inset:0;opacity:.9"></div>
+    <div style="position:relative;z-index:2;padding:clamp(100px,16vh,190px) clamp(20px,4vw,56px) 32px;display:grid;gap:clamp(56px,10vh,110px)">
+      <h2 data-split-lines="" style="margin:0;font-size:clamp(48px,9.6vw,184px);line-height:.88;font-weight:300;font-stretch:112%;letter-spacing:-.05em;max-width:14ch">Let's Build Something <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-stretch:100%;color:#e8804a">Extraordinary.</em></h2>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(48px,7vw,120px);align-items:start">
+        <div style="position:relative">
+          <form data-bom="form" onSubmit="{{ onSubmit }}" novalidate="" aria-label="Contact form" style="display:grid;gap:28px">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px">
+              <label style="display:grid;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">Full name *</span>
+                <input name="name" type="text" autocomplete="name" required="" style="background:transparent;border:0;border-bottom:1px solid rgba(239,235,228,.3);color:#efebe4;font:inherit;font-size:20px;padding:10px 0 12px;outline:none;border-radius:0;transition:border-color .3s" style-focus="border-bottom-color:#e8804a">
+                <span role="alert" style="font-size:13px;color:#ff9a85;min-height:16px">{{ errors.name }}</span>
+              </label>
+              <label style="display:grid;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">Email address *</span>
+                <input name="email" type="email" autocomplete="email" required="" style="background:transparent;border:0;border-bottom:1px solid rgba(239,235,228,.3);color:#efebe4;font:inherit;font-size:20px;padding:10px 0 12px;outline:none;border-radius:0;transition:border-color .3s" style-focus="border-bottom-color:#e8804a">
+                <span role="alert" style="font-size:13px;color:#ff9a85;min-height:16px">{{ errors.email }}</span>
+              </label>
+            </div>
+            <label style="display:grid;gap:8px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">Phone number</span>
+              <input name="phone" type="tel" autocomplete="tel" style="background:transparent;border:0;border-bottom:1px solid rgba(239,235,228,.3);color:#efebe4;font:inherit;font-size:20px;padding:10px 0 12px;outline:none;border-radius:0;transition:border-color .3s" style-focus="border-bottom-color:#e8804a">
+              <span role="alert" style="font-size:13px;color:#ff9a85;min-height:16px">{{ errors.phone }}</span>
+            </label>
+            <fieldset style="border:0;margin:0;padding:0;display:grid;gap:14px">
+              <legend style="padding:0;margin-bottom:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">Project type *</legend>
+              <input type="hidden" name="type" value="{{ type }}">
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <sc-for list="{{ types }}" as="ty" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ ty.pick }}" aria-pressed="{{ ty.active }}" style="font:inherit;font-size:15px;padding:12px 20px;border-radius:999px;border:1px solid {{ ty.border }};background:{{ ty.bg }};color:{{ ty.fg }};cursor:pointer;transition:background .3s,color .3s,border-color .3s">{{ ty.label }}</button>
+                </sc-for>
+              </div>
+              <span role="alert" style="font-size:13px;color:#ff9a85;min-height:16px">{{ errors.type }}</span>
+            </fieldset>
+            <label style="display:grid;gap:8px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">Message *</span>
+              <textarea name="message" rows="4" required="" style="background:transparent;border:0;border-bottom:1px solid rgba(239,235,228,.3);color:#efebe4;font:inherit;font-size:20px;padding:10px 0 12px;outline:none;resize:vertical;border-radius:0;transition:border-color .3s" style-focus="border-bottom-color:#e8804a"></textarea>
+              <span role="alert" style="font-size:13px;color:#ff9a85;min-height:16px">{{ errors.message }}</span>
+            </label>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px">
+              <button type="submit" data-bom="submit" data-magnetic="" disabled="{{ sending }}" style="position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;padding:22px 34px;border-radius:999px;border:0;background:#e8804a;color:#0e0d0c;font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:background .3s" style-hover="background:#efebe4">
+                <span data-bom="submit-label">{{ submitLabel }}</span>
+                <span data-bom="submit-dot" aria-hidden="true" style="display:block;width:8px;height:8px;border-radius:50%;background:#0e0d0c"></span>
+              </button>
+              <span role="status" style="font-size:14px;color:#ff9a85">{{ formError }}</span>
+            </div>
+          </form>
+          <div data-bom="success" role="status" aria-live="polite" style="position:absolute;inset:0;display:grid;align-content:center;gap:24px;background:#0e0d0c;visibility:hidden;opacity:0">
+            <svg viewBox="0 0 80 80" width="88" height="88" fill="none" stroke="#e8804a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle data-success-path="" cx="40" cy="40" r="36"></circle>
+              <path data-success-path="" d="M24 41 L35 52 L57 29"></path>
+            </svg>
+            <p style="margin:0;font-size:clamp(32px,3.4vw,52px);line-height:1;font-weight:300;font-stretch:110%;letter-spacing:-.03em">Message received.</p>
+            <p style="margin:0;color:#a8a39a;font-size:17px;max-width:380px">{{ successMsg }}</p>
+            <button type="button" onClick="{{ resetForm }}" style="justify-self:start;font:inherit;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid #efebe4;color:#efebe4;padding:6px 0;cursor:pointer">Send another</button>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:44px;align-content:start">
+          <div style="display:grid;gap:12px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">Email</span>
+            <a href="mailto:info@bridgeofminds.com" style="font-size:clamp(24px,2.4vw,38px);font-weight:300;font-stretch:108%;letter-spacing:-.02em;background-image:linear-gradient(#e8804a,#e8804a);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .5s;justify-self:start" style-hover="background-size:100% 1px">info@bridgeofminds.com</a>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;padding-top:32px;border-top:1px solid rgba(239,235,228,.16)">
+            <div style="display:grid;gap:10px;align-content:start">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e8804a">Lebanon</span>
+              <p style="margin:0;font-size:17px;line-height:1.5;color:#c9c4bb">Dbayeh, 209 building, 5th Floor</p>
+              <a href="tel:+9611568764" style="font-size:17px">+961 1 568 764</a>
+            </div>
+            <div style="display:grid;gap:10px;align-content:start">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e8804a">UAE</span>
+              <p style="margin:0;font-size:17px;line-height:1.5;color:#c9c4bb">Office Building No. 3, Green Community, DIP, Dubai</p>
+              <a href="tel:+971585358764" style="font-size:17px">+971 58 535 8764</a>
+            </div>
+          </div>
+          <div style="display:grid;gap:14px;padding-top:32px;border-top:1px solid rgba(239,235,228,.16)">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8a39a">Follow us</span>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a href="https://www.instagram.com/bridgeofminds/" target="_blank" rel="noopener" data-magnetic="" style="padding:12px 20px;border-radius:999px;border:1px solid rgba(239,235,228,.35);font-size:15px;transition:background .3s,color .3s" style-hover="background:#efebe4;color:#0e0d0c">Instagram</a>
+              <a href="https://www.facebook.com/bridgeofminds/" target="_blank" rel="noopener" data-magnetic="" style="padding:12px 20px;border-radius:999px;border:1px solid rgba(239,235,228,.35);font-size:15px;transition:background .3s,color .3s" style-hover="background:#efebe4;color:#0e0d0c">Facebook</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" data-magnetic="" style="padding:12px 20px;border-radius:999px;border:1px solid rgba(239,235,228,.35);font-size:15px;transition:background .3s,color .3s" style-hover="background:#efebe4;color:#0e0d0c">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;border-top:1px solid rgba(239,235,228,.16);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a8a39a">
+        <span>© {{ year }} Bridge of Minds. All Rights Reserved.</span>
+        <a href="#top" data-scrollto="#top" data-magnetic="">Back to top ↑</a>
+      </footer>
+    </div>
+  </section>
+  </main>
+
+  <!-- Project overlay -->
+  <div data-bom="overlay" role="dialog" aria-modal="true" aria-label="{{ ov.title }}" style="position:fixed;inset:0;z-index:110;background:#0e0d0c;visibility:hidden;overflow-y:auto;overscroll-behavior:contain" data-lenis-prevent="">
+    <figure style="margin:0;position:relative;height:72svh;overflow:hidden">
+      <img data-bom="ov-img" src="{{ ov.hover }}" alt="{{ ov.title }}" style="width:100%;height:100%;object-fit:cover;display:block">
+      <button type="button" data-bom="ov-close" onClick="{{ closeOverlay }}" aria-label="Close project" data-magnetic="" style="position:absolute;top:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);width:64px;height:64px;border-radius:50%;border:0;background:#efebe4;color:#0e0d0c;font-size:22px;cursor:pointer">✕</button>
+    </figure>
+    <div data-bom="ov-body" style="padding:clamp(40px,7vh,80px) clamp(20px,4vw,56px) clamp(60px,10vh,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,5vw,80px)">
+      <div style="display:grid;gap:18px;align-content:start">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e8804a">{{ ov.number }} — {{ ov.category }}</span>
+        <h2 style="margin:0;font-size:clamp(48px,8vw,140px);line-height:.9;font-weight:300;font-stretch:112%;letter-spacing:-.05em">{{ ov.title }}</h2>
+      </div>
+      <div style="display:grid;gap:28px;align-content:end">
+        <p style="margin:0;font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:#c9c4bb;max-width:560px">{{ ov.description }}</p>
+        <img src="{{ ov.cover }}" alt="" loading="lazy" style="width:100%;max-width:560px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block">
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;demoSubmit&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;alwaysShowPreloader&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;},&quot;sculptureDensity&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;low&quot;,&quot;medium&quot;,&quot;high&quot;],&quot;default&quot;:&quot;medium&quot;,&quot;tsType&quot;:&quot;'low'|'medium'|'high'&quot;,&quot;section&quot;:&quot;WebGL&quot;}}">
+class Component extends DCLogic {
+  state = { ti: 0, type: '', errors: {}, sending: false, formError: '', successMsg: '', ov: {}, paused: false };
+
+  SERVICES = [
+    ['Branding', 'Identities and visual systems built to carry a brand’s meaning across every touchpoint.', '1011/categoryHover-1'],
+    ['Marketing', 'Integrated strategies that connect a brand’s ambition to its market across Lebanon and MENA.', '1013/categoryHover-2'],
+    ['Communications', 'Messaging, campaigns and content that give a brand one consistent, recognisable voice.', '1015/categoryHover-3'],
+    ['Public Relations', 'Media and blogger relations that place brands in the right conversations.', '1019/categoryHover-4'],
+    ['Events', 'Launches and experiences, from concept and production to media coverage.', '1021/categoryHover-5'],
+    ['Social Media', 'Always-on content and community management for brands that live online.', '1023/categoryHover-6']
+  ];
+
+  PROJECTS = [
+    ['1014/category-3', '1015/categoryHover-3'], ['1010/category-1', '1011/categoryHover-1'],
+    ['1012/category-2', '1013/categoryHover-2'], ['1018/category-4', '1019/categoryHover-4'],
+    ['1020/category-5', '1021/categoryHover-5'], ['1022/category-6', '1023/categoryHover-6']
+  ].map((p, i) => ({
+    index: i, number: String(i + 1).padStart(2, '0'), title: 'Project ' + String(i + 1).padStart(2, '0'),
+    category: 'Category — TBC',
+    description: 'Placeholder copy. Project name, category and description to be supplied by Bridge of Minds.',
+    cover: 'https://www.bridgeofminds.com/storage/' + p[0] + '.jpg',
+    hover: 'https://www.bridgeofminds.com/storage/' + p[1] + '.jpg'
+  }));
+
+  CLIENTS = "Pharmagroup|1155/client-72;Revitalash|1047/client-67;Iris Beirut|1048/client-68;Laboratoire SVR|54/client-53;Nicolas Jebran|1054/client-44;MedCities|1055/client-35;La Siesta Hotel & Beach Resort|32/client-31;Kempinski Hotels|1058/client-29;Iflix|1049/client-27;HTC|1050/client-26;Honor|1051/client-24;Hicart.com|1052/client-23;Hemingway's Bar & Lounge|23/client-22;Faqra Catering|1057/client-19;Caudalie|1125/client-10;Castania|1124/client-9;BHV|1121/client-6;AVA Venue|1119/client-4;Movenpick|1154/client-71;Al Tom Delights|1116/client-1;Ambassadors & co|1117/client-2;Arab Open University|1118/client-3;AXA Motor Oil Lubricants|1120/client-5;Bou Melhem Restaurant|1122/client-7;Toot Café|1123/client-8;Ceramics 'N more|1126/client-11;Cliniz|1128/client-12;Croq M|1127/client-13;Erbil International Hotel|1129/client-14;El Paseo|1130/client-15;Eunoia|1134/client-16;European Rice|1056/client-17;Faire Face|1131/client-18;Frontiers Rights Association|1132/client-20;Dr. Grace Obeid|1153/client-21;House of Marmalade|1133/client-25;Garderie Jardin Enchanté|1135/client-28;La Maison|1136/client-30;Le Rouge Beirut|1137/client-32;Loft - Sunset|1141/client-33;Lotus|1138/client-34;Message de Paix|1140/client-36;Mima Group Lebanon|1139/client-37;Mlle Paola|1142/client-38;MuchRoom|1143/client-39;No 1 Dental Spa|1150/client-40;Nanaya Beach Club|1144/client-41;NEU Company|1146/client-42;NG Art Studio|1145/client-43;Onyx|1147/client-45;Pergola Kits|1148/client-46;Skoun Addiction Center|50/client-49;La Nonina|1149/client-65;SPASS Group|52/client-51;TONIA Chocolatier|55/client-54;Wassim 3al Ba7er|56/client-55;Well Being|57/client-56;Zwitsal|58/client-57;Gestures From The Heart|1151/client-69;Resense Spa|484/client-63;Skyline|483/client-64;Alfred Ritchy|332/client-59;Saint Georges University of Beirut|333/client-60;Maison Mirath|334/client-61;Uni Parcel|454/client-62;Fair Trade|1091/client-70;Joseph Events|1152/client-66;Omar Frangieh|1156/client-73;Anfeh|1178/client-75;Baher Al Najaf|1196/client-76;Dounounou|1202/client-77;Katana|1209/client-78;Marrakech Spa|1218/client-79;Widian|1236/client-81;Kempinski Al Othman Hotel Al Khobar|1237/client-82;3F Perfumes|1238/client-83;Timar Joud|1239/client-84;Finance Swiss|1241/client-86;Legacy by Abdul Aziz Al Roomi|1242/client-87"
+    .split(';').map(s => { const [name, p] = s.split('|'); return { name, src: 'https://www.bridgeofminds.com/storage/' + p + '.png' }; });
+
+  TESTI = [
+    ['It was such a pleasure working with Bridge of Minds. The team is fully dedicated to handling Resense Spa as if it’s their own.', 'Rita Salem', 'Wellness & Spa Director', 'Resense Spa', '484/client-63'],
+    ['It was a great opportunity working side by side & I really appreciate that during this short period you could add strengths in budding SVR brand’s image.', 'Eliane Abdelnour', 'Business Unit Manager', 'Pharmagroup', '1155/client-72'],
+    ['It was a pleasure working with a friendly hard working team guided by Sara And Marina, we are looking forward for more growth and success together. Thank you all!', 'Suha Maamari Haydamous', 'CEO', 'House of Marmalade', '1133/client-25'],
+    ['Working with a professional team is essential but working with a passionate team is rare!', 'Nour Haidar', 'Communication Manager', 'Movenpick', '1154/client-71'],
+    ['I would first like to thank you for the hard-work and efforts you’ve put into the event’s coverage! And thanks to Sarah, Hanadie and Nicole who greatly helped us greet the media and bloggers!', 'Christy Massabni', 'Marketing & Communication Executive', 'Fair Trade', '1091/client-70'],
+    ['Très bon niveau dans les informations et surtout dans le suivi des événements.', 'Anne Frangieh', 'Founder', 'Faire Face', '1131/client-18']
+  ].map(t => ({ quote: t[0], name: t[1], role: t[2], company: t[3], logo: 'https://www.bridgeofminds.com/storage/' + t[4] + '.png' }));
+
+  TYPES = ['Branding', 'Marketing', 'Communications', 'PR & Events', 'Other'];
+
+  renderVals() {
+    const pad = n => String(n).padStart(2, '0');
+    const c = this.CLIENTS.map(x => ({ ...x, alt: x.name + ' logo' }));
+    const third = Math.ceil(c.length / 3);
+    const rows = [c.slice(0, third), c.slice(third, third * 2), c.slice(third * 2)].map(r => r.concat(r));
+    const { ti, type, errors, sending } = this.state;
+    return {
+      services: this.SERVICES.map((s, i) => ({ num: pad(i + 1), title: s[0], desc: s[1], img: 'https://www.bridgeofminds.com/storage/' + s[2] + '.jpg' })),
+      projects: this.PROJECTS.map((p, i) => ({
+        ...p, align: ['flex-start', 'flex-end', 'center'][i % 3],
+        open: e => this.openProject(i, e.currentTarget),
+        key: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.openProject(i, e.currentTarget); } }
+      })),
+      rowA: rows[0], rowB: rows[1], rowC: rows[2],
+      t: this.TESTI[ti], tNum: pad(ti + 1), tTotal: pad(this.TESTI.length),
+      prevT: () => this.goTesti(ti - 1), nextT: () => this.goTesti(ti + 1),
+      paused: this.state.paused, pauseLabel: this.state.paused ? 'Play' : 'Pause',
+      togglePause: () => this.toggleMarquee(),
+      type, errors, sending,
+      types: this.TYPES.map(l => {
+        const a = l === type;
+        return { label: l, active: a, bg: a ? '#efebe4' : 'transparent', fg: a ? '#0e0d0c' : '#efebe4', border: a ? '#efebe4' : 'rgba(239,235,228,.35)',
+          pick: () => this.setState(s => ({ type: l, errors: { ...s.errors, type: '' } })) };
+      }),
+      submitLabel: sending ? 'Sending…' : 'Send message',
+      formError: this.state.formError, successMsg: this.state.successMsg,
+      onSubmit: e => this.submit(e), resetForm: () => this.resetForm(),
+      ov: this.state.ov, closeOverlay: () => this.closeProject(),
+      year: new Date().getFullYear()
+    };
+  }
+
+  // ---------- boot / preloader ----------
+  componentDidMount() {
+    this.cleanups = [];
+    this.root = document.querySelector('[data-bom="root"]');
+    this.q = s => this.root.querySelector(s);
+    this.qa = s => [...this.root.querySelectorAll(s)];
+    this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    this.makeGrain();
+    this.applyResponsive();
+    const onR = () => this.applyResponsive();
+    addEventListener('resize', onR); this.cleanups.push(() => removeEventListener('resize', onR));
+    this.preload();
+  }
+
+  componentWillUnmount() {
+    (this.cleanups || []).forEach(f => { try { f(); } catch (e) {} });
+    if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(t => t.kill());
+    if (this.lenis) this.lenis.destroy();
+  }
+
+  makeGrain() {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 140;
+    const ctx = cv.getContext('2d'), d = ctx.createImageData(140, 140);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    ctx.putImageData(d, 0, 0);
+    this.q('[data-bom="grain"]').style.backgroundImage = `url(${cv.toDataURL()})`;
+  }
+
+  applyResponsive() {
+    this.mobile = innerWidth < 860;
+    this.qa('[data-only="desktop"]').forEach(el => el.style.display = this.mobile ? 'none' : 'flex');
+    this.qa('[data-only="mobile"]').forEach(el => el.style.display = this.mobile ? 'flex' : 'none');
+  }
+
+  preload() {
+    const pl = this.q('[data-bom="preloader"]');
+    const skip = sessionStorage.getItem('bom-visited') && !this.props.alwaysShowPreloader;
+    const mains = this.qa('[data-pl="main"]'), hangers = this.qa('[data-pl="hanger"]');
+    [...mains, ...hangers].forEach(el => { const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L; el._L = L; });
+    const libs = ['THREE', 'gsap', 'ScrollTrigger', 'SplitText', 'Lenis'];
+    const imgs = this.qa('img[data-critical]');
+    let fonts = false; (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => fonts = true);
+    const total = libs.length + imgs.length + 1;
+    let shown = 0; const t0 = performance.now();
+    if (skip) pl.style.opacity = '0';
+    const tick = () => {
+      const done = libs.filter(l => window[l]).length + imgs.filter(i => i.complete).length + (fonts ? 1 : 0);
+      const real = done / total;
+      shown += (real - shown) * (skip ? 1 : 0.18);
+      if (real === 1 && shown > 0.995) shown = 1;
+      const p = shown;
+      this.q('[data-bom="pl-num"]').textContent = Math.round(p * 100);
+      this.q('[data-bom="pl-logo"]').style.opacity = Math.min(1, p * 2);
+      mains.forEach(el => el.style.strokeDashoffset = el._L * (1 - p));
+      hangers.forEach((el, i) => { const local = Math.min(1, Math.max(0, (p - 0.2 - i * 0.06) / 0.25)); el.style.strokeDashoffset = el._L * (1 - local); });
+      const timeout = performance.now() - t0 > 9000;
+      if ((p >= 1 && window.gsap) || timeout) return this.finishPreload(skip);
+      this._plRaf = requestAnimationFrame(tick);
+    };
+    tick();
+    this.cleanups.push(() => cancelAnimationFrame(this._plRaf));
+  }
+
+  finishPreload(skip) {
+    sessionStorage.setItem('bom-visited', '1');
+    const pl = this.q('[data-bom="preloader"]');
+    if (!window.gsap) { pl.style.display = 'none'; return; }
+    try { this.init(); } catch (e) { console.error(e); }
+    const tl = gsap.timeline();
+    if (skip) { tl.set(pl, { display: 'none' }); }
+    else {
+      tl.to(this.qa('[data-pl="node"]'), { opacity: 1, scale: 1.6, transformOrigin: '50% 50%', duration: .35, stagger: .08, ease: 'back.out(3)' })
+        .to(pl.firstElementChild, { y: -30, opacity: 0, duration: .6, ease: 'power3.in' }, '+=.15')
+        .to(pl, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=.2')
+        .set(pl, { display: 'none' });
+    }
+    tl.add(this.heroIntro(), skip ? 0 : '-=.6');
+  }
+
+  // ---------- init ----------
+  init() {
+    const G = gsap;
+    if (window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
+    if (window.SplitText) G.registerPlugin(SplitText);
+    if (window.Lenis && !this.reduced) {
+      this.lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      if (window.ScrollTrigger) this.lenis.on('scroll', ScrollTrigger.update);
+      this._raf = t => this.lenis.raf(t * 1000);
+      G.ticker.add(this._raf); G.ticker.lagSmoothing(0);
+      this.cleanups.push(() => G.ticker.remove(this._raf));
+    }
+    const steps = ['setupHero3D', 'setupCursor', 'setupMagnetic', 'setupNav', 'setupScrollFx', 'setupServices', 'setupWork', 'setupClients', 'setupTesti', 'setupContact3D', 'setupKeys'];
+    steps.forEach(s => { try { this[s](); } catch (e) { console.warn('[bom] ' + s, e); } });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+
+  heroIntro() {
+    const tl = gsap.timeline();
+    const h1 = this.q('[data-bom="hero-title"]');
+    if (window.SplitText) {
+      const split = SplitText.create(h1, { type: 'lines,words', mask: 'lines' });
+      tl.from(split.words, { yPercent: 115, rotate: 4, duration: 1.3, stagger: .08, ease: 'expo.out' });
+    } else tl.from(h1, { opacity: 0, y: 40, duration: 1 });
+    tl.from([this.q('[data-bom="hero-eyebrow"]'), this.q('[data-bom="hero-sub"]'), this.q('[data-bom="hero-cta"]'), this.q('[data-bom="scroll-ind"]')], { opacity: 0, y: 24, duration: 1, stagger: .1, ease: 'power3.out' }, '-=.9');
+    tl.from(this.q('[data-bom="nav"]'), { opacity: 0, y: -20, duration: .9, ease: 'power3.out' }, '<');
+    this._intro = { v: .55 };
+    tl.to(this._intro, { v: 1, duration: 2.4, ease: 'expo.out' }, 0);
+    if (!this.reduced) gsap.fromTo(this.q('[data-bom="scroll-dot"]'), { y: -18 }, { y: 56, duration: 1.6, repeat: -1, ease: 'power2.inOut' });
+    return tl;
+  }
+
+  scrollTo(target) {
+    const el = target === '#top' ? 0 : this.root.querySelector(target);
+    if (this.lenis) this.lenis.scrollTo(el, { duration: 1.6, easing: t => 1 - Math.pow(1 - t, 4) });
+    else if (el === 0) window.scrollTo({ top: 0, behavior: this.reduced ? 'auto' : 'smooth' });
+    else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: this.reduced ? 'auto' : 'smooth' });
+  }
+
+  // ---------- nav / menu ----------
+  setupNav() {
+    this.qa('[data-scrollto]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const tgt = a.getAttribute('data-scrollto');
+      if (this.menuOpen) this.toggleMenu(false);
+      this.scrollTo(tgt);
+    }));
+    const btn = this.q('[data-bom="menu-btn"]');
+    btn.addEventListener('click', () => this.toggleMenu(!this.menuOpen));
+    const dot = this.q('[data-bom="nav-dot"]');
+    const setActive = id => {
+      this.qa('[data-nav]').forEach(a => a.style.opacity = a.dataset.nav === id || a.dataset.nav === 'contact' ? '1' : '.75');
+      const a = this.q(`[data-nav="${id}"]`);
+      if (!a || id === 'contact') return gsap.to(dot, { opacity: 0, duration: .3 });
+      gsap.to(dot, { x: a.offsetLeft + a.offsetWidth / 2 - 2.5, opacity: 1, duration: .6, ease: 'expo.out' });
+    };
+    if (!window.ScrollTrigger) return;
+    ['about', 'services', 'work', 'clients', 'contact'].forEach(id => {
+      ScrollTrigger.create({ trigger: '#' + id, start: 'top 50%', end: 'bottom 50%', onToggle: s => s.isActive && setActive(id) });
+    });
+    ScrollTrigger.create({ trigger: '#top', start: 'top top', end: 'bottom 50%', onToggle: s => s.isActive && setActive('') });
+    const nav = this.q('[data-bom="nav"]');
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
+      if (this.menuOpen) return;
+      const hide = s.direction === 1 && s.scroll() > innerHeight * .8;
+      gsap.to(nav, { yPercent: hide ? -180 : 0, duration: .5, ease: 'power3.out', overwrite: 'auto' });
+    } });
+    gsap.to(this.q('[data-bom="progress"]'), { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+  }
+
+  toggleMenu(open) {
+    this.menuOpen = open;
+    const m = this.q('[data-bom="menu"]'), btn = this.q('[data-bom="menu-btn"]');
+    btn.setAttribute('aria-expanded', open); this.q('[data-bom="menu-label"]').textContent = open ? 'Close' : 'Menu';
+    const links = this.qa('[data-menu-link] > span');
+    if (open) {
+      this.lenis && this.lenis.stop();
+      gsap.timeline().set(m, { visibility: 'visible' })
+        .to(m, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'expo.inOut' })
+        .fromTo(links, { yPercent: 110 }, { yPercent: 0, duration: .9, stagger: .06, ease: 'expo.out' }, '-=.45');
+    } else {
+      this.lenis && this.lenis.start();
+      gsap.timeline().to(links, { yPercent: -110, duration: .45, stagger: .03, ease: 'power3.in' })
+        .to(m, { clipPath: 'inset(100% 0 0% 0)', duration: .8, ease: 'expo.inOut' }, '-=.2')
+        .set(m, { visibility: 'hidden', clipPath: 'inset(0 0 100% 0)' });
+    }
+  }
+
+  // ---------- cursor + magnetic ----------
+  setupCursor() {
+    if (!this.fine) return;
+    const ring = this.q('[data-bom="cursor-ring"]'), dot = this.q('[data-bom="cursor-dot"]'), label = this.q('[data-bom="cursor-label"]');
+    ring.style.display = 'grid'; dot.style.display = 'block';
+    const rx = gsap.quickTo(ring, 'x', { duration: .5, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: .5, ease: 'power3' });
+    const dx = gsap.quickTo(dot, 'x', { duration: .1 }), dy = gsap.quickTo(dot, 'y', { duration: .1 });
+    const move = e => { rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY); };
+    const over = e => {
+      const v = e.target.closest('[data-cursor="view"]');
+      const l = e.target.closest('a,button,[role="button"],input,textarea');
+      if (v) { gsap.to(ring, { width: 104, height: 104, margin: '-52px 0 0 -52px', backgroundColor: '#efebe4', duration: .4 }); gsap.to(label, { opacity: 1, duration: .3 }); gsap.to(dot, { scale: 0, duration: .2 }); }
+      else { gsap.to(ring, { width: l ? 64 : 40, height: l ? 64 : 40, margin: l ? '-32px 0 0 -32px' : '-20px 0 0 -20px', backgroundColor: 'rgba(239,235,228,0)', duration: .4 }); gsap.to(label, { opacity: 0, duration: .2 }); gsap.to(dot, { scale: 1, duration: .2 }); }
+    };
+    addEventListener('pointermove', move); document.addEventListener('pointerover', over);
+    this.cleanups.push(() => { removeEventListener('pointermove', move); document.removeEventListener('pointerover', over); });
+  }
+
+  setupMagnetic() {
+    if (!this.fine) return;
+    this.qa('[data-magnetic]').forEach(el => {
+      const xTo = gsap.quickTo(el, 'x', { duration: .6, ease: 'power3' }), yTo = gsap.quickTo(el, 'y', { duration: .6, ease: 'power3' });
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .3); yTo((e.clientY - r.top - r.height / 2) * .35); });
+      el.addEventListener('pointerleave', () => { gsap.to(el, { x: 0, y: 0, duration: .9, ease: 'elastic.out(1,.4)' }); });
+    });
+  }
+
+  displace(el, amt = 60, dur = 1.1) {
+    const d = this.q('[data-bom="disp"]'); if (!d || this.reduced) return;
+    el.style.filter = 'url(#bom-displace)';
+    const o = { s: 0 };
+    gsap.killTweensOf(this._dispObj || {});
+    this._dispObj = o;
+    gsap.timeline({ onComplete: () => { el.style.filter = ''; } })
+      .to(o, { s: amt, duration: dur * .35, ease: 'power2.out', onUpdate: () => d.setAttribute('scale', o.s) })
+      .to(o, { s: 0, duration: dur * .65, ease: 'power2.inOut', onUpdate: () => d.setAttribute('scale', o.s) });
+  }
+
+  // ---------- scroll storytelling ----------
+  setupScrollFx() {
+    if (!window.ScrollTrigger) return;
+    const hero = this.q('#top');
+    ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => this.heroP = s.progress });
+    gsap.to(this.q('[data-bom="hero-content"]'), { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    const about = this.q('[data-bom="about-text"]');
+    if (window.SplitText) {
+      const sp = SplitText.create(about, { type: 'words' });
+      gsap.fromTo(sp.words, { opacity: .12 }, { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: about, start: 'top 82%', end: 'bottom 50%', scrub: true } });
+      this.qa('[data-split-lines]').forEach(h => {
+        const s = SplitText.create(h, { type: 'lines', mask: 'lines' });
+        gsap.from(s.lines, { yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
+      });
+      const fq = this.q('[data-bom="founder-quote"]');
+      const fs = SplitText.create(fq, { type: 'words' });
+      gsap.from(fs.words, { opacity: 0, y: 30, rotateX: -40, duration: 1.1, stagger: .05, ease: 'power3.out', scrollTrigger: { trigger: fq, start: 'top 80%' } });
+    }
+    gsap.from(this.q('[data-bom="founder-mark"]'), { scale: .4, opacity: 0, rotate: -20, transformOrigin: '20% 80%', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: this.q('[data-bom="founder-mark"]'), start: 'top 85%' } });
+    gsap.to(this.q('[data-bom="about-arc"]'), { rotate: 12, yPercent: 20, ease: 'none', scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from(this.qa('[data-discipline]'), { x: -40, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: this.q('[data-discipline]'), start: 'top 85%' } });
+    this.qa('[data-reveal]').forEach(f => {
+      gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: f, start: 'top 85%' } });
+      gsap.from(f.firstElementChild, { scale: 1.35, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 85%' } });
+    });
+    if (this.reduced) return;
+    this.qa('[data-parallax]').forEach(el => {
+      const p = parseFloat(el.dataset.parallax);
+      gsap.fromTo(el, { yPercent: -p * 60 }, { yPercent: p * 60, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  }
+
+  // ---------- services ----------
+  setupServices() {
+    const rows = this.qa('[data-service]'), prev = this.q('[data-bom="svc-preview"]'), img = this.q('[data-bom="svc-img"]');
+    const titles = rows.map(r => r.querySelector('[data-svc-title]'));
+    const expand = (r, on) => {
+      const d = r.querySelector('[data-svc-desc]'), t = r.querySelector('[data-svc-title]'), a = r.querySelector('[data-svc-arrow]');
+      r.querySelector('[data-svc-btn]').setAttribute('aria-expanded', on);
+      gsap.to(d, { height: on ? 'auto' : 0, opacity: on ? 1 : 0, duration: .7, ease: 'expo.out', overwrite: true });
+      gsap.to(t, { x: on ? (this.mobile ? 8 : 28) : 0, color: on ? '#e8804a' : '#efebe4', fontStyle: 'normal', duration: .7, ease: 'expo.out', overwrite: true });
+      gsap.to(a, { rotate: on ? 45 : 0, backgroundColor: on ? '#e8804a' : 'rgba(232,128,74,0)', borderColor: on ? '#e8804a' : 'rgba(239,235,228,.3)', color: on ? '#0e0d0c' : '#efebe4', duration: .5, overwrite: true });
+    };
+    if (this.fine && !this.mobile) {
+      const xTo = gsap.quickTo(prev, 'x', { duration: .7, ease: 'power3' }), yTo = gsap.quickTo(prev, 'y', { duration: .7, ease: 'power3' });
+      const list = this.q('[data-bom="svc-list"]');
+      list.addEventListener('pointermove', e => { xTo(e.clientX + innerWidth * .12); yTo(e.clientY); });
+      list.addEventListener('pointerleave', () => { gsap.to(prev, { opacity: 0, scale: .6, duration: .5, ease: 'power3.out' }); rows.forEach(r => expand(r, false)); gsap.to(titles, { opacity: 1, duration: .4 }); });
+      rows.forEach((r, i) => {
+        const enter = () => {
+          rows.forEach(o => o !== r && expand(o, false));
+          expand(r, true);
+          gsap.to(titles.filter((_, j) => j !== i), { opacity: .3, duration: .4 }); gsap.to(titles[i], { opacity: 1, duration: .4 });
+          if (img.src !== r.dataset.img) img.src = r.dataset.img;
+          gsap.to(prev, { opacity: 1, scale: 1, rotate: (i % 2 ? 1 : -1) * 4, duration: .7, ease: 'expo.out' });
+          gsap.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1, ease: 'expo.out' });
+          this.displace(prev, 70, .9);
+        };
+        r.addEventListener('pointerenter', enter);
+        r.querySelector('[data-svc-btn]').addEventListener('focus', enter);
+      });
+    } else {
+      rows.forEach(r => r.querySelector('[data-svc-btn]').addEventListener('click', () => {
+        const on = r.querySelector('[data-svc-btn]').getAttribute('aria-expanded') !== 'true';
+        rows.forEach(o => expand(o, o === r ? on : false));
+      }));
+    }
+  }
+
+  // ---------- work ----------
+  setupWork() {
+    const sec = this.q('#work'), track = this.q('[data-bom="work-track"]'), cards = this.qa('[data-card]');
+    const horizontal = !this.mobile && !this.reduced && window.ScrollTrigger;
+    if (!horizontal) {
+      Object.assign(track.style, { flexDirection: 'column', alignItems: 'stretch', width: 'auto', height: 'auto', minHeight: '0', padding: 'clamp(90px,14vh,160px) clamp(20px,4vw,56px)', gap: '64px' });
+      cards.forEach(c => { c.style.width = '100%'; c.style.alignSelf = 'stretch'; c.querySelector('[data-card-fig]').style.height = '0'; c.querySelector('[data-card-fig]').style.paddingBottom = '110%'; });
+      this.qa('[data-work-intro],[data-work-end]').forEach(el => el.style.width = '100%');
+      if (window.ScrollTrigger) cards.forEach(c => gsap.from(c.querySelector('[data-card-fig]'), { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: c, start: 'top 85%' } }));
+    } else {
+      const dist = () => track.scrollWidth - innerWidth;
+      const tween = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+      cards.forEach(c => {
+        const im = c.querySelectorAll('[data-card-img],[data-card-hover]');
+        gsap.fromTo(im, { xPercent: -5 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
+        gsap.from(c.querySelector('[data-card-fig]'), { clipPath: 'inset(0 0 0 100%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: c, containerAnimation: tween, start: 'left 90%' } });
+      });
+      let lastV = 0;
+      ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + dist(), onUpdate: s => {
+        const v = gsap.utils.clamp(-8, 8, s.getVelocity() / 300);
+        if (Math.abs(v - lastV) > .3) { lastV = v; gsap.to(cards.map(c => c.querySelector('[data-card-fig]')), { skewX: -v * .6, duration: .6, ease: 'power3.out', overwrite: 'auto' }); }
+      } });
+    }
+    if (!this.fine) return;
+    cards.forEach(c => {
+      const fig = c.querySelector('[data-card-fig]'), hov = c.querySelector('[data-card-hover]');
+      c.addEventListener('pointerenter', () => { gsap.to(hov, { opacity: 1, duration: .8, ease: 'power2.out' }); this.displace(fig, 80, 1.1); });
+      c.addEventListener('pointermove', e => { const r = fig.getBoundingClientRect(); gsap.to(fig, { rotateY: ((e.clientX - r.left) / r.width - .5) * 8, rotateX: -((e.clientY - r.top) / r.height - .5) * 6, transformPerspective: 900, duration: .6, ease: 'power3.out' }); });
+      c.addEventListener('pointerleave', () => { gsap.to(hov, { opacity: 0, duration: .8 }); gsap.to(fig, { rotateX: 0, rotateY: 0, duration: .9, ease: 'expo.out' }); });
+    });
+  }
+
+  async fetchProjects() {
+    if (this._pj) return this._pj;
+    try { const r = await fetch('api/project.php', { headers: { Accept: 'application/json' } }); const j = await r.json(); this._pj = j.projects || j; }
+    catch (e) { try { const r = await fetch('data/projects.json'); this._pj = await r.json(); } catch (e2) { this._pj = this.PROJECTS; } }
+    return this._pj;
+  }
+
+  async openProject(i, card) {
+    if (this._ovOpen || !window.gsap) return;
+    this._ovOpen = true; this._lastCard = card;
+    const list = await this.fetchProjects();
+    const data = list[i] || this.PROJECTS[i];
+    this.setState({ ov: data }, () => {
+      const ov = this.q('[data-bom="overlay"]'), r = card.querySelector('[data-card-fig]').getBoundingClientRect();
+      this._rect = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 6px)`;
+      this.lenis && this.lenis.stop();
+      ov.scrollTop = 0;
+      gsap.timeline()
+        .set(ov, { visibility: 'visible', clipPath: this._rect })
+        .to(ov, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1.1, ease: 'expo.inOut' })
+        .from(this.q('[data-bom="ov-img"]'), { scale: 1.25, duration: 1.6, ease: 'expo.out' }, 0)
+        .from(this.q('[data-bom="ov-body"]').children, { y: 40, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out' }, .6)
+        .add(() => this.q('[data-bom="ov-close"]').focus());
+    });
+  }
+
+  closeProject() {
+    if (!this._ovOpen) return;
+    const ov = this.q('[data-bom="overlay"]');
+    gsap.timeline({ onComplete: () => { this._ovOpen = false; this.lenis && this.lenis.start(); this._lastCard && this._lastCard.focus({ preventScroll: true }); } })
+      .to(ov, { clipPath: this._rect, duration: .9, ease: 'expo.inOut' })
+      .set(ov, { visibility: 'hidden', clearProps: 'clipPath' });
+  }
+
+  setupKeys() {
+    const k = e => { if (e.key === 'Escape') { if (this._ovOpen) this.closeProject(); else if (this.menuOpen) this.toggleMenu(false); } };
+    addEventListener('keydown', k); this.cleanups.push(() => removeEventListener('keydown', k));
+  }
+
+  // ---------- clients ----------
+  setupClients() {
+    this.marq = this.qa('[data-marquee]').map((row, i) => {
+      const left = row.dataset.marquee === 'left';
+      const tw = gsap.fromTo(row, { xPercent: left ? 0 : -50 }, { xPercent: left ? -50 : 0, duration: 70 + i * 12, ease: 'none', repeat: -1 });
+      row.addEventListener('pointerenter', () => gsap.to(tw, { timeScale: .15, duration: .6 }));
+      row.addEventListener('pointerleave', () => gsap.to(tw, { timeScale: 1, duration: .6 }));
+      return tw;
+    });
+    if (this.reduced) { this.marq.forEach(t => t.pause()); this.setState({ paused: true }); }
+    if (window.ScrollTrigger) ScrollTrigger.create({ trigger: '#clients', start: 'top bottom', end: 'bottom top', onToggle: s => !this.state.paused && this.marq.forEach(t => s.isActive ? t.play() : t.pause()) });
+  }
+
+  toggleMarquee() {
+    const p = !this.state.paused;
+    (this.marq || []).forEach(t => p ? t.pause() : t.play());
+    this.setState({ paused: p });
+  }
+
+  // ---------- testimonials ----------
+  setupTesti() {
+    const sec = this.q('[data-bom="testi"]');
+    let sx = null;
+    sec.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+    sec.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) this.goTesti(this.state.ti + (dx < 0 ? 1 : -1)); sx = null; });
+    this.runProgress();
+    if (window.ScrollTrigger) ScrollTrigger.create({ trigger: sec, start: 'top 80%', end: 'bottom 20%', onToggle: s => this._prog && (s.isActive ? this._prog.play() : this._prog.pause()) });
+  }
+
+  runProgress() {
+    if (this._prog) this._prog.kill();
+    this._prog = gsap.fromTo(this.q('[data-bom="testi-progress"]'), { scaleX: 0 }, { scaleX: 1, duration: 8, ease: 'none', onComplete: () => this.goTesti(this.state.ti + 1) });
+    if (this.reduced) this._prog.pause();
+  }
+
+  goTesti(i) {
+    if (!window.gsap || this._tBusy) return;
+    const n = this.TESTI.length, next = (i + n) % n, dir = i > this.state.ti ? 1 : -1;
+    const els = [this.q('[data-bom="testi-text"]'), this.q('[data-bom="testi-author"]')];
+    this._tBusy = true;
+    gsap.to(els, { opacity: 0, x: -40 * dir, duration: .45, stagger: .05, ease: 'power3.in', onComplete: () => {
+      this.setState({ ti: next }, () => {
+        gsap.fromTo(els, { opacity: 0, x: 40 * dir }, { opacity: 1, x: 0, duration: .8, stagger: .08, ease: 'expo.out', onComplete: () => this._tBusy = false });
+        gsap.fromTo(this.q('[data-bom="testi-mark"]'), { rotate: -12, scale: .85 }, { rotate: 0, scale: 1, duration: 1, ease: 'expo.out' });
+        this.runProgress();
+      });
+    } });
+  }
+
+  // ---------- contact ----------
+  async submit(e) {
+    e.preventDefault();
+    const form = e.currentTarget, fd = new FormData(form);
+    const v = k => String(fd.get(k) || '').trim();
+    const errors = {};
+    if (v('name').length < 2) errors.name = 'Please enter your full name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) errors.email = 'Please enter a valid email address.';
+    if (v('phone') && !/^[+\d\s().-]{6,20}$/.test(v('phone'))) errors.phone = 'Please enter a valid phone number.';
+    if (!this.state.type) errors.type = 'Please choose a project type.';
+    if (v('message').length < 10) errors.message = 'Tell us a little more (10+ characters).';
+    this.setState({ errors, formError: '' });
+    if (Object.keys(errors).length) {
+      if (window.gsap) gsap.fromTo(this.q('[data-bom="submit"]'), { x: -8 }, { x: 0, duration: .6, ease: 'elastic.out(1,.3)' });
+      const first = form.querySelector(`[name="${Object.keys(errors)[0]}"]`); first && first.focus && first.type !== 'hidden' && first.focus();
+      return;
+    }
+    fd.set('type', this.state.type);
+    this.setState({ sending: true });
+    const dot = this.q('[data-bom="submit-dot"]');
+    const pulse = window.gsap && gsap.to(dot, { scale: 1.8, opacity: .4, repeat: -1, yoyo: true, duration: .45 });
+    let res;
+    try {
+      if (this.props.demoSubmit ?? true) { await new Promise(r => setTimeout(r, 1300)); res = { ok: true, message: 'Thank you. We will be in touch shortly.' }; }
+      else {
+        const r = await fetch('api/contact.php', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+        res = await r.json();
+      }
+    } catch (err) { res = { ok: false, message: 'We could not reach the server. Please email info@bridgeofminds.com.' }; }
+    pulse && pulse.kill(); window.gsap && gsap.set(dot, { scale: 1, opacity: 1 });
+    if (!res.ok) return this.setState({ sending: false, errors: res.errors || {}, formError: res.errors ? '' : (res.message || 'Something went wrong.') });
+    this.setState({ sending: false, successMsg: res.message }, () => {
+      const s = this.q('[data-bom="success"]'), paths = s.querySelectorAll('[data-success-path]');
+      paths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+      gsap.timeline().set(s, { visibility: 'visible' }).to(s, { opacity: 1, duration: .5 })
+        .to(paths, { strokeDashoffset: 0, duration: .9, stagger: .25, ease: 'power3.inOut' })
+        .from(s.querySelectorAll('p,button'), { y: 20, opacity: 0, stagger: .08, duration: .7, ease: 'power3.out' }, '-=.6');
+      form.reset();
+    });
+  }
+
+  resetForm() {
+    const s = this.q('[data-bom="success"]');
+    this.setState({ type: '', errors: {} });
+    gsap.to(s, { opacity: 0, duration: .4, onComplete: () => gsap.set(s, { visibility: 'hidden' }) });
+  }
+
+  // ---------- three.js ----------
+  webgl() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
+
+  makeRenderer(host) {
+    const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+    r.setSize(host.clientWidth, host.clientHeight);
+    r.domElement.style.cssText = 'display:block;width:100%;height:100%';
+    host.appendChild(r.domElement);
+    return r;
+  }
+
+  loop(host, fn) {
+    let vis = true, raf;
+    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { cancelAnimationFrame(raf); raf = requestAnimationFrame(step); } }, { rootMargin: '100px' });
+    io.observe(host);
+    const clock = new THREE.Clock();
+    const step = () => { if (!vis) return; fn(clock.getElapsedTime()); if (!this.reduced) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+    this.cleanups.push(() => { io.disconnect(); cancelAnimationFrame(raf); });
+  }
+
+  density() { return ({ low: .45, medium: 1, high: 1.6 }[this.props.sculptureDensity || 'medium'] || 1) * (innerWidth < 760 ? .5 : 1); }
+
+  setupHero3D() {
+    const host = this.q('[data-bom="hero-canvas"]');
+    if (!window.THREE || !this.webgl()) { Object.assign(host.style, { background: 'center/cover no-repeat url(https://www.bridgeofminds.com/assets/img/homepage.gif)', opacity: '.35' }); return; }
+    const T = THREE, BONE = 0xefebe4, ACC = 0xe8804a;
+    const renderer = this.makeRenderer(host);
+    renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping;
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera(32, host.clientWidth / host.clientHeight, .1, 100);
+    camera.position.set(0, 0, 15);
+    const g = new T.Group(); scene.add(g); this.heroGroup = g;
+    const D = this.density();
+    // two "minds": particle clouds with internal connections
+    const mind = cx => {
+      const n = Math.floor(650 * D), pos = new Float32Array(n * 3), pts = [];
+      for (let i = 0; i < n; i++) {
+        const u = Math.random(), v = Math.random(), th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1), r = 1.55 * Math.pow(Math.random(), .35);
+        const p = new T.Vector3(r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th) * .92, r * Math.cos(ph));
+        pts.push(p); pos.set([p.x, p.y, p.z], i * 3);
+      }
+      const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+      const pm = new T.Points(geo, new T.PointsMaterial({ color: BONE, size: .032, transparent: true, opacity: .9, depthWrite: false }));
+      const seg = [];
+      for (let i = 0; i < n; i++) for (let k = 0; k < 5; k++) { const j = (Math.random() * n) | 0; if (j !== i && pts[i].distanceTo(pts[j]) < .5) seg.push(pts[i].x, pts[i].y, pts[i].z, pts[j].x, pts[j].y, pts[j].z); }
+      const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(seg, 3));
+      const lines = new T.LineSegments(lg, new T.LineBasicMaterial({ color: BONE, transparent: true, opacity: .14, blending: T.AdditiveBlending, depthWrite: false }));
+      const m = new T.Group(); m.add(pm, lines); m.position.x = cx; g.add(m);
+      return m;
+    };
+    const L = mind(-3.7), R = mind(3.7);
+    // bridge ribbons
+    const curves = [], N = 9;
+    for (let k = 0; k < N; k++) {
+      const z = (k - (N - 1) / 2) * .26, h = 2.2 + Math.sin(k * 1.7) * .35;
+      const c = new T.CatmullRomCurve3([
+        new T.Vector3(-3.5, Math.sin(k) * .5, z * 1.6), new T.Vector3(-2, 1.4 + k * .05, z),
+        new T.Vector3(0, h, z * .6), new T.Vector3(2, 1.4 + (N - k) * .05, -z), new T.Vector3(3.5, Math.cos(k) * .5, -z * 1.6)
+      ]);
+      curves.push(c);
+      const accent = k === 4 || k === 1 || k === 7;
+      const mat = new T.MeshPhysicalMaterial({ color: accent ? ACC : BONE, metalness: .75, roughness: .25, clearcoat: 1, clearcoatRoughness: .2, emissive: accent ? ACC : 0x1a1917, emissiveIntensity: accent ? .35 : .2 });
+      g.add(new T.Mesh(new T.TubeGeometry(c, 160, k === 4 ? .045 : .016, 10, false), mat));
+    }
+    // deck + hangers (suspension-bridge reading)
+    const deckY = -.35, hv = [];
+    hv.push(-3.5, deckY, 0, 3.5, deckY, 0);
+    for (let x = -2.8; x <= 2.81; x += .35) {
+      const t = (x + 3.5) / 7; const p = curves[4].getPointAt(Math.min(.999, Math.max(0, t)));
+      hv.push(p.x, p.y, p.z, p.x, deckY, 0);
+    }
+    const hg = new T.BufferGeometry(); hg.setAttribute('position', new T.Float32BufferAttribute(hv, 3));
+    g.add(new T.LineSegments(hg, new T.LineBasicMaterial({ color: ACC, transparent: true, opacity: .32 })));
+    // flowing particles traveling the bridge
+    const per = Math.floor(16 * Math.max(.6, D)), FN = per * N, fpos = new Float32Array(FN * 3), off = Array.from({ length: FN }, () => Math.random()), spd = Array.from({ length: FN }, () => .04 + Math.random() * .06);
+    const fg = new T.BufferGeometry(); fg.setAttribute('position', new T.BufferAttribute(fpos, 3));
+    g.add(new T.Points(fg, new T.PointsMaterial({ color: ACC, size: .07, transparent: true, opacity: .95, blending: T.AdditiveBlending, depthWrite: false })));
+    // light
+    scene.add(new T.AmbientLight(0xffffff, .35));
+    const key = new T.DirectionalLight(0xfff1e0, 2.2); key.position.set(5, 6, 8); scene.add(key);
+    const rim = new T.DirectionalLight(0xbfd0ff, 1.2); rim.position.set(-6, 2, -6); scene.add(rim);
+    const glow = new T.PointLight(ACC, 2.4, 30); glow.position.set(0, -1.5, 4); scene.add(glow);
+
+    let mx = 0, my = 0, cx = 0, cy = 0;
+    const pm = e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; };
+    addEventListener('pointermove', pm);
+    const fit = () => {
+      const w = host.clientWidth, h = host.clientHeight, a = w / h;
+      renderer.setSize(w, h); camera.aspect = a; camera.updateProjectionMatrix();
+      this._heroScale = a < 1 ? Math.max(.5, a * 1.05) : 1;
+      this._heroY = a < 1 ? 1.4 : .45;
+    };
+    fit(); addEventListener('resize', fit);
+    this.cleanups.push(() => { removeEventListener('pointermove', pm); removeEventListener('resize', fit); renderer.dispose(); });
+    const v = new T.Vector3();
+    this.loop(host, t => {
+      const p = this.heroP || 0;
+      cx += (mx - cx) * .05; cy += (my - cy) * .05;
+      g.rotation.y = cx * .5 + Math.sin(t * .12) * .12 + p * 1.1;
+      g.rotation.x = cy * .25 + p * .35;
+      g.position.y = this._heroY + Math.sin(t * .6) * .06 + p * 1.8;
+      const s = this._heroScale * (1 + p * .25);
+      g.scale.setScalar(s * (this._intro ? this._intro.v : 1));
+      L.rotation.y = t * .08; R.rotation.y = -t * .08; L.rotation.x = t * .03;
+      L.position.x = -3.7 - p * 1.4; R.position.x = 3.7 + p * 1.4;
+      for (let i = 0; i < FN; i++) { const c = curves[i % N]; c.getPointAt((off[i] + t * spd[i]) % 1, v); fpos[i * 3] = v.x; fpos[i * 3 + 1] = v.y; fpos[i * 3 + 2] = v.z; }
+      fg.attributes.position.needsUpdate = true;
+      camera.position.x = Math.sin(t * .1) * .5 + cx * .6; camera.position.y = -cy * .4; camera.position.z = 15 - p * 3;
+      camera.lookAt(0, .6, 0);
+      renderer.render(scene, camera);
+    });
+  }
+
+  setupContact3D() {
+    const host = this.q('[data-bom="contact-canvas"]');
+    if (!window.THREE || !this.webgl()) return;
+    const T = THREE, renderer = this.makeRenderer(host);
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera(45, host.clientWidth / host.clientHeight, .1, 100);
+    camera.position.set(0, 3.2, 9); camera.lookAt(0, 0, 0);
+    const D = this.density(), cols = Math.floor(130 * Math.sqrt(D)), rows = Math.floor(64 * Math.sqrt(D)), n = cols * rows;
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), base = [];
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) { const x = (j / (cols - 1) - .5) * 26, z = (i / (rows - 1) - .5) * 14 - 2; base.push(x, z); }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3));
+    scene.add(new T.Points(geo, new T.PointsMaterial({ size: .045, vertexColors: true, transparent: true, opacity: .8, depthWrite: false })));
+    const bone = new T.Color(0x5a5650), acc = new T.Color(0xe8804a), tmp = new T.Color();
+    let mx = 99, mz = 99, tx = 99, tz = 99;
+    const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 1, 0), 0), hit = new T.Vector3(), ndc = new T.Vector2();
+    const pm = e => { const r = host.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(plane, hit)) { tx = hit.x; tz = hit.z; } };
+    host.parentElement.addEventListener('pointermove', pm);
+    const fit = () => { renderer.setSize(host.clientWidth, host.clientHeight); camera.aspect = host.clientWidth / host.clientHeight; camera.updateProjectionMatrix(); };
+    addEventListener('resize', fit);
+    this.cleanups.push(() => { removeEventListener('resize', fit); renderer.dispose(); });
+    this.loop(host, t => {
+      mx += (tx - mx) * .06; mz += (tz - mz) * .06;
+      for (let k = 0; k < n; k++) {
+        const x = base[k * 2], z = base[k * 2 + 1];
+        const d = Math.hypot(x - mx, z - mz), ripple = Math.exp(-d * .45) * Math.sin(d * 2.2 - t * 3) * .45;
+        const arc = Math.max(0, 1 - Math.pow(x / 9, 2)) * 1.1 * Math.exp(-Math.pow(z + 1, 2) * .6);
+        pos[k * 3] = x; pos[k * 3 + 2] = z;
+        pos[k * 3 + 1] = Math.sin(x * .35 + t * .6) * .25 + Math.cos(z * .5 + t * .45) * .25 + ripple + arc - 1.6;
+        tmp.copy(bone).lerp(acc, Math.min(1, Math.exp(-d * .35) + arc * .35));
+        col[k * 3] = tmp.r; col[k * 3 + 1] = tmp.g; col[k * 3 + 2] = tmp.b;
+      }
+      geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+      renderer.render(scene, camera);
+    });
+  }
+}
+</script>
+</body>
+</html>
